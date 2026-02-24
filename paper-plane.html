@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG Paper Airplane Loading Animation</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f4f8;
+            /* 밝은 회색 배경 */
+        }
+
+        .loader-container {
+            width: 200px;
+            height: 200px;
+            background-color: #87CEEB;
+            /* 하늘색 배경 */
+            border-radius: 50%;
+            /* 둥근 영역 */
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="loader-container">
+        <!-- SVG 크기를 200x200으로 설정 -->
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <!-- 화면 밖으로 그려지는 것을 막는 원형 마스크 (이젠 loader-container의 border-radius로 커버됨) -->
+                <!-- 배경을 위해 viewBox 밖에 그리는 그룹 요소들을 위한 마스크 역할 -->
+                <!-- 완벽한 루핑을 위해 건물을 두 번 그려야 함 (원본, 복사본) -->
+            </defs>
+
+            <!-- 배경 파트: 무한 이동 애니메이션 적용 -->
+            <!-- 이동 거리: 하나의 패턴 가로폭 (-200)만큼 이동하면 다시 0으로 점프하는 구조 -->
+            <!-- 200만큼 이동하게 되므로, 패턴의 길이가 최소 200(뷰 자체 크기)이 되어야 함 -->
+            <!-- 따라서 0~200, 200~400 구간을 동일하게 만듦 -->
+            <g>
+                <animateTransform attributeName="transform" type="translate" from="0 0" to="-200 0" dur="3s"
+                    repeatCount="indefinite" />
+
+                <!-- ====== 1번째 세트 (원본 0 ~ 200) ====== -->
+
+                <!-- 구름들 (1세트) -->
+                <g fill="#FFFFFF" opacity="0.8">
+                    <!-- 구름 1 -->
+                    <path
+                        d="M 30,40 Q 40,30 55,40 Q 70,35 80,45 Q 95,50 90,65 Q 95,80 80,80 L 40,80 Q 25,80 25,65 Q 20,50 30,40 Z" />
+                    <!-- 구름 2 -->
+                    <path
+                        d="M 120,60 Q 130,50 145,60 Q 160,55 170,65 Q 185,70 180,85 Q 185,100 170,100 L 130,100 Q 115,100 115,85 Q 110,70 120,60 Z"
+                        transform="scale(0.8) translate(30, -5)" />
+                </g>
+
+                <!-- 건물 실루엣 (1세트) -->
+                <g fill="#5F9EA0" opacity="0.5">
+                    <rect x="20" y="150" width="30" height="80" rx="2" />
+                    <rect x="60" y="130" width="40" height="100" rx="2" />
+                    <rect x="110" y="160" width="25" height="70" rx="2" />
+                    <rect x="150" y="140" width="35" height="90" rx="2" />
+                </g>
+
+
+                <!-- ====== 2번째 세트 (복사본 200 ~ 400, 앞과 이어지기 위함) ====== -->
+                <g transform="translate(200, 0)">
+                    <!-- 구름들 (2세트 - 똑같이) -->
+                    <g fill="#FFFFFF" opacity="0.8">
+                        <path
+                            d="M 30,40 Q 40,30 55,40 Q 70,35 80,45 Q 95,50 90,65 Q 95,80 80,80 L 40,80 Q 25,80 25,65 Q 20,50 30,40 Z" />
+                        <path
+                            d="M 120,60 Q 130,50 145,60 Q 160,55 170,65 Q 185,70 180,85 Q 185,100 170,100 L 130,100 Q 115,100 115,85 Q 110,70 120,60 Z"
+                            transform="scale(0.8) translate(30, -5)" />
+                    </g>
+                    <!-- 건물 실루엣 (2세트 - 똑같이) -->
+                    <g fill="#5F9EA0" opacity="0.5">
+                        <rect x="20" y="150" width="30" height="80" rx="2" />
+                        <rect x="60" y="130" width="40" height="100" rx="2" />
+                        <rect x="110" y="160" width="25" height="70" rx="2" />
+                        <rect x="150" y="140" width="35" height="90" rx="2" />
+                    </g>
+                </g>
+            </g>
+
+            <!-- 비행기 파트: 제자리에서 위아래로 흔들림 -->
+            <g transform="translate(100, 90)"> <!-- 비행기를 중앙 부근에 배치 -->
+
+                <!-- 상하 흔들림 및 각도 변화 -->
+                <!-- animateTransform은 하나의 <g> 당 한 가지가 안정적이므로 이중 그룹 처리 추천 -->
+
+                <!-- Y축 위치 이동 -->
+                <animateTransform attributeName="transform" type="translate" values="0,0; 0,-15; 0,0; 0,10; 0,0"
+                    dur="2.5s" repeatCount="indefinite" additive="sum" />
+                <!-- 각도 회전 (위로 올라갈 때 들리고 아래로 내려갈 때 숙여짐) -->
+                <!-- 비행기의 중심을 0,0으로 맞췄기에 자연스럽게 회전함 -->
+                <animateTransform attributeName="transform" type="rotate" values="0; -12; 0; 8; 0" dur="2.5s"
+                    repeatCount="indefinite" additive="sum" />
+
+                <!-- 비행기 크기 키움 (기존보다 1.5배 스케일업) -->
+                <g transform="scale(1.5) translate(-15, -10)">
+                    <!-- 왼쪽/위쪽 날개 -->
+                    <polygon points="0,0 40,10 0,20 10,10" fill="#FFFFFF" />
+                    <!-- 오른쪽/아래쪽 날개 (그림자) -->
+                    <polygon points="10,10 40,10 0,20 15,14" fill="#E0E0E0" />
+                </g>
+            </g>
+        </svg>
+    </div>
+</body>
+
+</html>

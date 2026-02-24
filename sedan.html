@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG Sedan Loading Animation - Parallax</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f4f8;
+        }
+
+        .loader-container {
+            width: 200px;
+            height: 200px;
+            background-color: #64B5F6;
+            /* 하늘 블루 */
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="loader-container">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+
+            <!-- ====== 고정 영역 ====== -->
+            <!-- 회색 도로 배경 (제일 뒤에 깔림) -->
+            <rect x="0" y="145" width="200" height="55" fill="#7f8c8d" />
+
+            <!-- ====== 원경: 구름 (오른쪽에서 왼쪽으로 이동, 가장 느림) ====== -->
+            <g>
+                <animateTransform attributeName="transform" type="translate" from="0 0" to="-200 0" dur="15s"
+                    repeatCount="indefinite" />
+                <g fill="#FFFFFF" opacity="0.8">
+                    <!-- 1세트 -->
+                    <path
+                        d="M 30,30 Q 40,20 55,30 Q 70,25 80,35 Q 95,40 90,55 Q 95,70 80,70 L 40,70 Q 25,70 25,55 Q 20,40 30,30 Z" />
+                    <path
+                        d="M 120,50 Q 130,40 145,50 Q 160,45 170,55 Q 185,60 180,75 Q 185,90 170,90 L 130,90 Q 115,90 115,75 Q 110,60 120,50 Z"
+                        transform="scale(0.8) translate(30, -5)" />
+                    <!-- 2세트 (루핑용) -->
+                    <g transform="translate(200, 0)">
+                        <path
+                            d="M 30,30 Q 40,20 55,30 Q 70,25 80,35 Q 95,40 90,55 Q 95,70 80,70 L 40,70 Q 25,70 25,55 Q 20,40 30,30 Z" />
+                        <path
+                            d="M 120,50 Q 130,40 145,50 Q 160,45 170,55 Q 185,60 180,75 Q 185,90 170,90 L 130,90 Q 115,90 115,75 Q 110,60 120,50 Z"
+                            transform="scale(0.8) translate(30, -5)" />
+                    </g>
+                </g>
+            </g>
+
+            <!-- ====== 중경 1: 건물 (오른쪽에서 왼쪽으로 이동) ====== -->
+            <g>
+                <animateTransform attributeName="transform" type="translate" from="0 0" to="-200 0" dur="8s"
+                    repeatCount="indefinite" />
+                <g fill="#A9DFBF" opacity="0.7">
+                    <!-- 1세트 -->
+                    <rect x="20" y="80" width="30" height="65" rx="2" />
+                    <rect x="60" y="60" width="40" height="85" rx="2" />
+                    <rect x="110" y="90" width="25" height="55" rx="2" />
+                    <rect x="150" y="70" width="35" height="75" rx="2" />
+                    <!-- 2세트 -->
+                    <rect x="220" y="80" width="30" height="65" rx="2" />
+                    <rect x="260" y="60" width="40" height="85" rx="2" />
+                    <rect x="310" y="90" width="25" height="55" rx="2" />
+                    <rect x="350" y="70" width="35" height="75" rx="2" />
+                </g>
+            </g>
+
+            <!-- ====== 중경 2: 관목 (오른쪽에서 왼쪽으로 이동) ====== -->
+            <g>
+                <animateTransform attributeName="transform" type="translate" from="0 0" to="-200 0" dur="3s"
+                    repeatCount="indefinite" />
+                <g fill="#27ae60">
+                    <!-- 1세트 -->
+                    <circle cx="20" cy="140" r="10" />
+                    <circle cx="35" cy="135" r="12" />
+                    <circle cx="50" cy="142" r="8" />
+                    <circle cx="90" cy="138" r="14" />
+                    <circle cx="105" cy="142" r="10" />
+                    <circle cx="120" cy="135" r="12" />
+                    <circle cx="160" cy="140" r="9" />
+                    <circle cx="180" cy="136" r="15" />
+                    <circle cx="195" cy="142" r="8" />
+                    <rect x="0" y="140" width="200" height="5" />
+
+                    <!-- 2세트 -->
+                    <circle cx="220" cy="140" r="10" />
+                    <circle cx="235" cy="135" r="12" />
+                    <circle cx="250" cy="142" r="8" />
+                    <circle cx="290" cy="138" r="14" />
+                    <circle cx="305" cy="142" r="10" />
+                    <circle cx="320" cy="135" r="12" />
+                    <circle cx="360" cy="140" r="9" />
+                    <circle cx="380" cy="136" r="15" />
+                    <circle cx="395" cy="142" r="8" />
+                    <rect x="200" y="140" width="200" height="5" />
+                </g>
+            </g>
+
+            <!-- ====== 전경 (이동하는 도로 차선 - 오른쪽에서 왼쪽으로) ====== -->
+            <g>
+                <line x1="0" y1="172" x2="200" y2="172" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="25 25">
+                    <!-- 방향을 오른쪽에서 왼쪽으로: from 0 to 50 (dasharray 패턴의 2배 길이)-->
+                    <animate attributeName="stroke-dashoffset" from="0" to="50" dur="0.4s" repeatCount="indefinite" />
+                </line>
+            </g>
+
+            <!-- ====== 자동차 (세단 - 고정, 제자리 위아래 진동) ====== -->
+            <g transform="translate(100, 150)">
+                <animateTransform attributeName="transform" type="translate" values="0,0; 0,-1.5; 0,0.5; 0,0" dur="0.4s"
+                    repeatCount="indefinite" additive="sum" />
+
+                <g transform="scale(0.8) translate(-40, -40)">
+                    <!-- 그림자 -->
+                    <ellipse cx="40" cy="40" rx="42" ry="6" fill="#222222" opacity="0.45" />
+
+                    <!-- 블랙 세단 몸통 -->
+                    <!-- 상단 (루프) -->
+                    <path d="M 15,15 L 25,0 L 55,0 L 70,15 Z" fill="#222222" />
+                    <!-- 창문은 살짝 틴팅된 어두운 색 유지 -->
+                    <path d="M 28,2 L 52,2 L 62,14 L 20,14 Z" fill="#8cb1cf" />
+                    <!-- B필러(기둥) -->
+                    <rect x="42" y="2" width="3" height="12" fill="#222222" />
+                    <!-- 하단 (본체) -->
+                    <path d="M 5,15 L 85,15 Q 90,15 90,20 L 90,30 Q 90,35 85,35 L 5,35 Q 0,35 0,30 L 0,20 Q 0,15 5,15 Z"
+                        fill="#111111" />
+
+                    <!-- 전조등/후미등 -->
+                    <rect x="85" y="18" width="5" height="6" rx="2" fill="#F4D03F" /> <!-- 노란 전조등 눈에 띄게 -->
+                    <rect x="0" y="18" width="4" height="6" rx="1" fill="#E74C3C" />
+
+                    <!-- 바퀴 (앞, 뒤) -->
+                    <g>
+                        <!-- 뒷바퀴 (시계방향으로 회전하여 앞으로 나아가는 모습) -->
+                        <g transform="translate(20, 35)">
+                            <g>
+                                <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0"
+                                    dur="0.4s" repeatCount="indefinite" />
+                                <circle cx="0" cy="0" r="8" fill="#212F3D" />
+                                <circle cx="0" cy="0" r="4" fill="#BDC3C7" />
+                                <line x1="0" y1="-8" x2="0" y2="8" stroke="#7F8C8D" stroke-width="1.5" />
+                                <line x1="-8" y1="0" x2="8" y2="0" stroke="#7F8C8D" stroke-width="1.5" />
+                            </g>
+                        </g>
+                        <!-- 앞바퀴 -->
+                        <g transform="translate(65, 35)">
+                            <g>
+                                <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0"
+                                    dur="0.4s" repeatCount="indefinite" />
+                                <circle cx="0" cy="0" r="8" fill="#212F3D" />
+                                <circle cx="0" cy="0" r="4" fill="#BDC3C7" />
+                                <line x1="0" y1="-8" x2="0" y2="8" stroke="#7F8C8D" stroke-width="1.5" />
+                                <line x1="-8" y1="0" x2="8" y2="0" stroke="#7F8C8D" stroke-width="1.5" />
+                            </g>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </svg>
+    </div>
+</body>
+
+</html>

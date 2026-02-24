@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG Animation Gallery 🎨</title>
+    <!-- Google Fonts 추가 (현대적인 폰트 사용) -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* CSS 변수 설정 (다크/라이트 테마 통합 관리) */
+        :root {
+            --bg-color: #0f172a;
+            /* 다크 네이비 배경 */
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            /* 반투명 카드 (글래스모피즘 기반) */
+            --card-border: rgba(255, 255, 255, 0.1);
+            --accent-color: #38bdf8;
+            /* 스카이블루 포인트 (클릭, 호버 시) */
+            --shadow-color: rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+
+            /* 은은한 배경 그라데이션 오버레이 (심미성 추가) */
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.05), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(168, 85, 247, 0.05), transparent 25%);
+        }
+
+        header {
+            text-align: center;
+            padding: 4rem 1rem 2rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #38bdf8, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        main {
+            flex: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            width: 100%;
+        }
+
+        /* 갤러리 그리드 레이아웃 */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        /* 갤러리 카드 (프리미엄 글래스모피즘 디자인) */
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px var(--shadow-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* 카드 호버 (부유 효과) */
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* 애니메이션 전시 영역 (iframe을 통해 독립된 환경 로드) */
+        .card-preview {
+            width: 100%;
+            height: 250px;
+            background: #000;
+            /* iframe 로딩 전/에러 시 검은 배경 */
+            position: relative;
+        }
+
+        .card-preview iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            /* iframe 내부에서 클릭/스크롤 방지 (오직 보는 용도) */
+            pointer-events: none;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+            flex: 1;
+            /* 글이 길어도 버튼이 하단에 정렬되도록 */
+        }
+
+        .card-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-color);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background 0.2s ease, transform 0.2s ease;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .card-button:hover {
+            background: var(--accent-color);
+            color: #0f172a;
+            /* 어두운 배경에서 글씨색 대비 */
+            transform: translateY(-2px);
+        }
+
+        /* 댓글 영역 (Disqus) */
+        .comments-section {
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            padding: 2.5rem;
+            margin-top: 2rem;
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+
+        .comments-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: auto;
+        }
+
+        /* 반응형 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            main {
+                padding: 1.5rem;
+            }
+
+            .comments-section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>SVG Animation Gallery</h1>
+        <p class="subtitle">순수 웹 기술(SVG + CSS/SMIL)로 빚어낸 아름다운 애니메이션 모음집</p>
+    </header>
+
+    <main>
+        <!-- 갤러리 메인 그리드 -->
+        <div class="gallery-grid">
+
+            <!-- 1. 종이 비행기 카드 -->
+            <article class="card">
+                <div class="card-preview">
+                    <iframe src="paper-plane.html" title="Paper Airplane Loading Animation" loading="lazy"></iframe>
+                </div>
+                <div class="card-content">
+                    <h2 class="card-title">Paper Airplane Loop</h2>
+                    <p class="card-desc">무한히 흘러가는 구름 배경 위를 날아가는 종이 비행기입니다. 부드러운 상하 흔들림과 패럴랙스 효과가 가미된 로딩 인디케이터 컨셉의
+                        애니메이션입니다.</p>
+                    <a href="paper-plane.html" target="_blank" class="card-button">전체 화면으로 보기 ↗</a>
+                </div>
+            </article>
+
+            <!-- 2. 세단 주행 애니메이션 카드 -->
+            <article class="card">
+                <div class="card-preview">
+                    <!-- 스크롤 방지를 위해 scrolling="no" 추가 -->
+                    <iframe src="sedan.html" title="Sedan Driving Animation" loading="lazy" scrolling="no"></iframe>
+                </div>
+                <div class="card-content">
+                    <h2 class="card-title">Midnight Sedan Drive</h2>
+                    <p class="card-desc">도심의 맑은 하늘과 가로수를 배경으로 질주하는 블랙 세단 애니메이션입니다. 속도가 다른 레이어들을 겹쳐 공간감 넘치는 패럴랙스 주행을
+                        구현했습니다.</p>
+                    <a href="sedan.html" target="_blank" class="card-button">전체 화면으로 보기 ↗</a>
+                </div>
+            </article>
+
+            <!-- 추후 추가될 아이템을 위한 빈 카드 (시각적 균형) -->
+            <!-- 
+            <article class="card">
+                 ... 
+            </article>
+            -->
+
+        </div>
+
+        <!-- 댓글 기능 (Disqus 연동) -->
+        <section class="comments-section" id="comments">
+            <h2 class="comments-title">Drop a comment! 💬</h2>
+            <div id="disqus_thread"></div>
+            <!-- Disqus 연동 스크립트 -->
+            <script>
+                /**
+                *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+                *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
+
+                var disqus_config = function () {
+                    // 자신이 배포할 최종 URL (예: https://jakeon32.github.io/svgani/)
+                    // this.page.url = 'PAGE_URL';  
+                    this.page.identifier = 'svgani-gallery-main'; // 이 페이지의 고유 식별자
+                };
+
+                (function () { // DON'T EDIT BELOW THIS LINE
+                    // 자신의 Disqus Shortname으로 'YOUR_SHORTNAME'을 변경해야 정상 작동합니다. (무료 가입 후 발급)
+                    // 현재는 데모를 위해 임시 숏네임 혹은 기본 주석 처리 형태를 유지합니다.
+                    // 실제 적용 시 s.src = 'https://[발급받은이름].disqus.com/embed.js'; 로 수정.
+
+                    // [!] 현재는 임시 데모용 (disqus에서 제공하는 샘플 숏네임을 넣거나 계정 생성 필요)
+                    // 아래 줄을 자신의 disqus url로 수정하세요.
+                    // var s = document.createElement('script');
+                    // s.src = 'https://YOUR_SHORTNAME_HERE.disqus.com/embed.js';
+                    // s.setAttribute('data-timestamp', +new Date());
+                    // (document.head || document.body).appendChild(s);
+                })();
+            </script>
+            <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered
+                    by Disqus.</a></noscript>
+            <p style="text-align: center; color: var(--text-muted); font-size: 0.9em; margin-top: 1rem;">
+                * 현재 댓글 기능은 로컬 환경이라 보이지 않을 수 있으며, GitHub Pages 배포 및 Disqus 숏네임(계정명) 설정 시 정상 작동합니다.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SVG Animation Gallery. Crafted with ✨ code.</p>
+    </footer>
+
+</body>
+
+</html>
